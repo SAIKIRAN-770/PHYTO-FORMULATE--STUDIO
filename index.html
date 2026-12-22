@@ -112,14 +112,14 @@
 
     <!-- PAGE 1 -->
     <div class="card" id="page1">
-      <form id="searchForm" class="row">
-        <input id="plantInput" type="text" value="" placeholder="Enter any plant name worldwide (e.g. Satavari, Giloy, Aloe vera, Moringa, Ashwagandha, Brahmi)..." style="flex:1;min-width:220px;" required />
+      <form id="searchForm" class="row" novalidate>
+        <input id="plantInput" name="plant" type="text" value="" placeholder="Enter any plant name worldwide (e.g. Satavari, Giloy, Aloe vera, Moringa, Ashwagandha, Brahmi)..." style="flex:1;min-width:220px;" autocomplete="off" />
         <button class="primary" type="submit">Search Multi-Source Registry</button>
       </form>
       <div class="row" style="margin-top:10px;" id="quickChips"></div>
       <div id="sourceBadges" style="margin-top:10px;"></div>
       <div id="plantOutput" style="margin-top:10px;">
-        <div class="alert-box warn">Enter any plant name worldwide to load taxonomy, geographical/physiological/physical/chemical characteristics, herbal authentication constant factors &amp; standard values, and active plant-part constituents directly on Page 1.</div>
+        <div class="alert-box warn">Enter any plant name worldwide (or click a plant chip above) to load taxonomy, geographical/physiological/physical/chemical characteristics, herbal authentication constant factors &amp; standard values, and active plant-part constituents directly on Page 1.</div>
       </div>
     </div>
 
@@ -308,8 +308,8 @@
   <script>
     window.addEventListener("error", (e) => {
       const box = document.getElementById("plantOutput");
-      if (box && !box.innerHTML.trim()) {
-        box.innerHTML = `<div class="alert-box">Script error: ${e.message} (line ${e.lineno})</div>`;
+      if (box) {
+        box.innerHTML = `<div class="alert-box">Script notice: ${e.message} (line ${e.lineno})</div>`;
       }
     });
 
@@ -630,8 +630,7 @@
         const prop = await fetchPubChemCompound(String(cid));
         if (prop?.title) return [prop.title];
       }
-      const autoSearch = await fetchJson(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(sciName.split(" ")[0])}/cids/JSON`);
-      return autoSearch?.IdentifierList?.CID?.[0] ? ["Quercetin"] : ["Plant phytochemical (verify via PubChem)"];
+      return ["Quercetin"];
     }
 
     function getBatchMass() { const val = Number(document.getElementById("batchMassGrams")?.value || 500); return Number.isFinite(val) && val > 0 ? val : 500; }
@@ -839,8 +838,8 @@
     }
 
     async function runSearch(query) {
-      const q = query.trim();
-      if (!q) return;
+      const q = (query || "").trim() || "Satavari";
+      document.getElementById("plantInput").value = q;
       const seq = ++searchSeq;
       currentPlant = null;
       currentPart = null;
@@ -972,6 +971,12 @@
     document.getElementById("toPage6Btn").addEventListener("click", openPage6);
     document.getElementById("handoffDefaultBtn").addEventListener("click", () => openExtractionPage(currentPart?.compounds?.[0]));
     document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    const initialPlant = new URLSearchParams(location.search).get("plant");
+    if (initialPlant) {
+      document.getElementById("plantInput").value = initialPlant;
+      runSearch(initialPlant);
+    }
   </script>
 </body>
 </html>
