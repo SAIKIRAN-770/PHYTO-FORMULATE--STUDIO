@@ -113,13 +113,13 @@
     <!-- PAGE 1 -->
     <div class="card" id="page1">
       <form id="searchForm" class="row">
-        <input id="plantInput" type="text" value="" placeholder="Enter any plant name (vernacular, common, or scientific — e.g. Aloe vera, Moringa, Ashwagandha, Tulsi)..." style="flex:1;min-width:220px;" required />
+        <input id="plantInput" type="text" value="" placeholder="Enter any plant name worldwide (e.g. Giloy, Aloe vera, Moringa, Ashwagandha, Brahmi)..." style="flex:1;min-width:220px;" required />
         <button class="primary" type="submit">Search Multi-Source Registry</button>
       </form>
       <div class="row" style="margin-top:10px;" id="quickChips"></div>
       <div id="sourceBadges" style="margin-top:10px;"></div>
       <div id="plantOutput" style="margin-top:10px;">
-        <div class="alert-box warn">Enter any plant name worldwide or select a quick chip to load taxonomy, live occurrence intelligence, active plant parts, and chemical constituents.</div>
+        <div class="alert-box warn">Enter any plant name worldwide to load taxonomy, geographical/physiological/physical/chemical characteristics, herbal authentication, and active plant-part constituents directly on Page 1.</div>
       </div>
     </div>
 
@@ -338,17 +338,32 @@
 
     const PLANT_DB = [
       {
+        keys: ["giloy", "guduchi", "tinospora cordifolia", "tippa teega", "amrita"],
+        scientific: "Tinospora cordifolia", common: "Giloy (Guduchi)",
+        vernacular: ["Tippa Teega (Telugu)", "Giloy (Hindi)", "Guduchi / Amrita (Sanskrit)"],
+        taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Ranunculales", family: "Menispermaceae", genus: "Tinospora", species: "cordifolia" },
+        geography: "Native to India, Myanmar, and Sri Lanka; widespread across tropical/subtropical deciduous forests.",
+        physiology: "Climbing woody liana with aerial roots; C3 photosynthetic metabolism; thrives in warm humid-to-dry cycles.",
+        geology: "Sandy-loam to red laterite soils (pH 6.0–7.8); prefers climbing support and 500–1,500 mm rainfall.",
+        physicalEval: "Stem: cylindrical, warty lenticels, bitter taste. LOD ≤10%; Total ash ≤16%; Acid-insoluble ash ≤3.0%; Alcohol extractive ≥6%.",
+        chemicalProfile: "Diterpenoid lactones (tinosporide), alkaloids (berberine, palmatine), tinosporaside.",
+        parts: [
+          { name: "Stem (Primary Active Part)", use: "Immunomodulatory, antipyretic, and hepatoprotective decoctions/extracts.", compounds: ["Berberine", "Palmatine", "Tinosporide"], auth: "Wedge-shaped xylem bundles, starch grains, HPTLC berberine/diterpenoid profile.", standards: "API Vol. 1, WHO, IP" },
+          { name: "Leaf", use: "Antioxidant and polyphenol screening.", compounds: ["Quercetin", "Kaempferol"], auth: "Anomocytic stomata, LOD ≤10%, total ash ≤12%.", standards: "Botanical / Reference" }
+        ]
+      },
+      {
         keys: ["aloe", "aloe vera", "aloe barbadensis", "kalabanda", "ghritkumari"],
         scientific: "Aloe vera", common: "Aloe Vera",
         vernacular: ["Kalabanda (Telugu)", "Ghritkumari (Hindi)", "Kumari (Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Asparagales", family: "Asphodelaceae", genus: "Aloe", species: "vera" },
-        geography: "Native to Arabian Peninsula; widely cultivated across arid/semi-arid tropics, India, and Mediterranean regions.",
-        geology: "Well-drained sandy, gravelly, or alkaline-tolerant soils (pH 6.0–8.5), low-to-moderate rainfall.",
-        physicalEval: "Leaf gel pH 4.2–5.0; LOD (dried latex) ≤10%; Total ash ≤2.0% (gel) / ≤14% (leaf); HPTLC barbaloin/aloin fingerprint.",
-        chemicalProfile: "Anthraquinones (aloin / barbaloin, aloe-emodin), acemannan polysaccharides, phytosterols.",
+        geography: "Native to Arabian Peninsula; cultivated across arid/semi-arid tropics, India, and Mediterranean.",
+        physiology: "CAM succulent; nocturnal CO₂ fixation, high water-use efficiency, mucilaginous mesophyll.",
+        geology: "Well-drained sandy, gravelly, or alkaline-tolerant soils (pH 6.0–8.5).",
+        physicalEval: "Gel pH 4.2–5.0; LOD (latex) ≤10%; Total ash ≤2.0% (gel); HPTLC barbaloin/aloin.",
+        chemicalProfile: "Anthraquinones (aloin / barbaloin, aloe-emodin), acemannan polysaccharides.",
         parts: [
-          { name: "Leaf Inner Gel (Primary Active Part)", use: "Soothing, humectant, wound-healing, and anti-inflammatory preparations.", compounds: ["Aloin", "Aloe-emodin"], auth: "Mucilage microscopy, pH 4.2–5.0, HPLC aloin assay, microbial bioburden.", standards: "IASC, WHO Vol. 1, EMA HMPC" },
-          { name: "Leaf Latex / Exudate", use: "Anthraquinone-rich fraction (strictly regulated laxative/screening).", compounds: ["Aloin", "Aloe-emodin"], auth: "HPTLC anthraquinone profile, hydroxyanthracene limit checks.", standards: "USP / EMA / IP Reference" }
+          { name: "Leaf Inner Gel (Primary Active Part)", use: "Soothing, humectant, and wound-healing formulations.", compounds: ["Aloin", "Aloe-emodin"], auth: "Mucilage microscopy, pH 4.2–5.0, HPLC aloin assay.", standards: "IASC, WHO Vol. 1, EMA" }
         ]
       },
       {
@@ -357,12 +372,13 @@
         vernacular: ["Vepa (Telugu)", "Neem (Hindi)", "Nimba (Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Sapindales", family: "Meliaceae", genus: "Azadirachta", species: "indica" },
         geography: "Native to India and Myanmar; cultivated across South/Southeast Asia and arid tropics.",
-        geology: "Deep sandy-loam to black cotton soils (pH 6.2–7.5), rainfall 400–1,200 mm.",
-        physicalEval: "LOD ≤8.5% w/w; Total ash ≤10.5%; Acid-insoluble ash ≤1.5%; Alcohol-extractive ≥14%.",
-        chemicalProfile: "Limonoids (azadirachtin, nimbin, salannin), quercetin, gedunin.",
+        physiology: "Evergreen/semi-evergreen tree; deep taproot drought tolerance; high limonoid biosynthesis.",
+        geology: "Deep sandy-loam to black cotton soils (pH 6.2–7.5).",
+        physicalEval: "LOD ≤8.5%; Total ash ≤10.5%; Acid-insoluble ash ≤1.5%; Alcohol extractive ≥14%.",
+        chemicalProfile: "Limonoids (azadirachtin, nimbin, salannin), quercetin.",
         parts: [
-          { name: "Leaf (Primary Active Part)", use: "Antimicrobial, dermatological, and antioxidant extracts.", compounds: ["Quercetin", "Nimbin", "Azadirachtin"], auth: "Stomatal index 12–16, vein-islet 18–24/mm², LOD ≤8.5%, total ash ≤10.5%.", standards: "WHO Vol. 3, API, IP" },
-          { name: "Seed / Kernel", use: "Cold-pressed neem oil and limonoid fractions.", compounds: ["Azadirachtin", "Salannin"], auth: "Acid value ≤15 mg KOH/g, peroxide value ≤10 mEq/kg.", standards: "ISO / API Seed Oil" }
+          { name: "Leaf (Primary Active Part)", use: "Antimicrobial and dermatological extracts.", compounds: ["Quercetin", "Nimbin", "Azadirachtin"], auth: "Stomatal index 12–16, LOD ≤8.5%, total ash ≤10.5%.", standards: "WHO Vol. 3, API, IP" },
+          { name: "Seed / Kernel", use: "Cold-pressed neem oil.", compounds: ["Azadirachtin", "Salannin"], auth: "Acid value ≤15, peroxide value ≤10.", standards: "ISO / API" }
         ]
       },
       {
@@ -371,51 +387,54 @@
         vernacular: ["Munaga (Telugu)", "Sahjan (Hindi)", "Sigru (Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Brassicales", family: "Moringaceae", genus: "Moringa", species: "oleifera" },
         geography: "Native to South Asia; cultivated across tropical India, Africa, and Latin America.",
+        physiology: "Fast-growing C3 deciduous tree; high flavonol & glucosinolate accumulation.",
         geology: "Well-drained sandy/loamy soils (pH 6.0–7.5).",
-        physicalEval: "LOD ≤9.0% w/w; Total ash ≤10.0%; Acid-insoluble ash ≤1.5%.",
-        chemicalProfile: "Quercetin, kaempferol, chlorogenic acid, glucosinolates.",
+        physicalEval: "LOD ≤9.0%; Total ash ≤10.0%; Acid-insoluble ash ≤1.5%.",
+        chemicalProfile: "Quercetin, kaempferol, chlorogenic acid.",
         parts: [
-          { name: "Leaf (Primary Active Part)", use: "Standardized polyphenol, antioxidant, and nutritional extracts.", compounds: ["Quercetin", "Kaempferol", "Chlorogenic acid"], auth: "Stomatal index, HPTLC flavonoid profile, LOD ≤9.0%.", standards: "WHO / Botanical Monograph" },
-          { name: "Seed", use: "Clarification/coagulation and lipid oil.", compounds: ["Beta-Sitosterol"], auth: "Peroxide & iodine value, GC fatty acid profile.", standards: "ISO / Reference" }
+          { name: "Leaf (Primary Active Part)", use: "Polyphenol, antioxidant, and nutritional extracts.", compounds: ["Quercetin", "Kaempferol", "Chlorogenic acid"], auth: "Stomatal index, HPTLC, LOD ≤9.0%.", standards: "WHO / Botanical" }
         ]
       },
       {
-        keys: ["ashwagandha", "withania somnifera", "aswagandha", "penneru"],
+        keys: ["ashwagandha", "withania somnifera", "penneru"],
         scientific: "Withania somnifera", common: "Ashwagandha",
         vernacular: ["Penneru (Telugu)", "Ashwagandha (Hindi/Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Solanales", family: "Solanaceae", genus: "Withania", species: "somnifera" },
         geography: "Dry regions of India, Middle East, and North Africa.",
+        physiology: "Xerophytic sub-shrub; steroidal lactone (withanolide) secondary metabolism.",
         geology: "Sandy loam to light red soils (pH 7.5–8.0).",
-        physicalEval: "LOD ≤10% w/w; Total ash ≤7.0%; Acid-insoluble ash ≤1.0%.",
-        chemicalProfile: "Withanolides (withaferin A, withanolide A).",
+        physicalEval: "LOD ≤10%; Total ash ≤7.0%; Acid-insoluble ash ≤1.0%.",
+        chemicalProfile: "Withanolides (withanolide A, withaferin A).",
         parts: [
-          { name: "Root (Primary Active Part)", use: "Standardized adaptogenic monograph part.", compounds: ["Withanolide A", "Withaferin A"], auth: "Xylem/starch microscopy, HPLC withanolide assay.", standards: "API / WHO / USP" }
+          { name: "Root (Primary Active Part)", use: "Adaptogenic monograph part.", compounds: ["Withanolide A", "Withaferin A"], auth: "Xylem/starch microscopy, HPLC assay.", standards: "API / WHO / USP" }
         ]
       },
       {
-        keys: ["ginger", "zingiber officinale", "allam", "adrak", "shunti"],
+        keys: ["ginger", "zingiber officinale", "allam", "adrak"],
         scientific: "Zingiber officinale", common: "Ginger",
         vernacular: ["Allam (Telugu)", "Adrak (Hindi)", "Shunti (Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Zingiber", species: "officinale" },
         geography: "Cultivated across India, China, Nigeria, and tropical Asia.",
+        physiology: "Rhizomatous geophyte; oleoresin & sesquiterpene oil accumulation.",
         geology: "Friable sandy-loam or clay-loam (pH 6.0–6.5).",
-        physicalEval: "LOD ≤12% w/w; Total ash ≤8.0%; Volatile oil ≥1.5% v/w.",
+        physicalEval: "LOD ≤12%; Total ash ≤8.0%; Volatile oil ≥1.5% v/w.",
         chemicalProfile: "Gingerols (6-gingerol), shogaols, zingiberene.",
         parts: [
-          { name: "Rhizome / Root (Primary Active Part)", use: "Antiemetic, anti-inflammatory, and oleoresin extraction.", compounds: ["Gingerol", "Shogaol", "Zingiberene"], auth: "Starch microscopy, volatile oil ≥1.5% v/w, HPLC assay.", standards: "WHO Vol. 1, USP / IP / EMA" }
+          { name: "Rhizome (Primary Active Part)", use: "Antiemetic and anti-inflammatory oleoresin.", compounds: ["Gingerol", "Shogaol", "Zingiberene"], auth: "Starch microscopy, volatile oil ≥1.5%.", standards: "WHO / USP / IP" }
         ]
       },
       {
-        keys: ["hibiscus", "hibiscus rosa-sinensis", "mandara", "gudhal"],
+        keys: ["hibiscus", "hibiscus rosa-sinensis", "mandara"],
         scientific: "Hibiscus rosa-sinensis", common: "Hibiscus",
         vernacular: ["Mandara (Telugu)", "Gudhal (Hindi)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Malvales", family: "Malvaceae", genus: "Hibiscus", species: "rosa-sinensis" },
         geography: "Tropical and subtropical India, Southeast Asia, and Pacific.",
+        physiology: "Anthocyanin-pigmented petals & mucilage-rich mesophyll.",
         geology: "Well-drained sandy-loam or alluvial soils (pH 6.0–7.0).",
-        physicalEval: "LOD ≤10% w/w; Total ash ≤11.0%; Water-extractive ≥18%.",
-        chemicalProfile: "Anthocyanins (cyanidin-3-glucoside), quercetin, mucilage.",
+        physicalEval: "LOD ≤10%; Total ash ≤11.0%; Water extractive ≥18%.",
+        chemicalProfile: "Anthocyanins (cyanidin-3-glucoside), quercetin.",
         parts: [
-          { name: "Flower / Calyx (Primary Active Part)", use: "Anthocyanin-rich infusions and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin"], auth: "Mucilage/stellate hairs, LOD ≤10%, anthocyanin assay.", standards: "WHO / API / EMA" }
+          { name: "Flower / Calyx (Primary Active Part)", use: "Anthocyanin-rich infusions and topical extracts.", compounds: ["Cyanidin-3-glucoside", "Quercetin"], auth: "Mucilage/stellate hairs, anthocyanin assay.", standards: "WHO / API / EMA" }
         ]
       },
       {
@@ -424,11 +443,12 @@
         vernacular: ["Haldi (Hindi)", "Pasupu (Telugu)", "Haridra (Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Liliopsida", order: "Zingiberales", family: "Zingiberaceae", genus: "Curcuma", species: "longa" },
         geography: "Native to South Asia; major cultivation in India.",
+        physiology: "Rhizomatous perennial; curcuminoid & ar-turmerone synthesis.",
         geology: "Fertile, well-drained loamy soils (pH 4.5–7.5).",
-        physicalEval: "LOD ≤10% w/w; Total ash ≤9.0%; Alcohol-extractive ≥8.0%.",
+        physicalEval: "LOD ≤10%; Total ash ≤9.0%; Alcohol extractive ≥8.0%.",
         chemicalProfile: "Curcuminoids (curcumin, demethoxycurcumin).",
         parts: [
-          { name: "Rhizome / Root (Primary Active Part)", use: "Curcuminoid and essential oil isolation.", compounds: ["Curcumin", "Demethoxycurcumin"], auth: "Gelatinized starch + curcumin cells, UV/HPLC assay.", standards: "WHO Vol. 1, IP, USP, EMA" }
+          { name: "Rhizome (Primary Active Part)", use: "Curcuminoid and essential oil isolation.", compounds: ["Curcumin", "Demethoxycurcumin"], auth: "Gelatinized starch + curcumin cells.", standards: "WHO / IP / USP" }
         ]
       },
       {
@@ -437,74 +457,46 @@
         vernacular: ["Tulsi (Hindi)", "Tulasi (Telugu/Sanskrit)"],
         taxonomy: { kingdom: "Plantae", phylum: "Tracheophyta", class: "Magnoliopsida", order: "Lamiales", family: "Lamiaceae", genus: "Ocimum", species: "tenuiflorum" },
         geography: "Indian subcontinent and Southeast Asia.",
+        physiology: "Glandular trichome-rich aromatic herb; phenylpropanoid synthesis.",
         geology: "Loamy/sandy-loam soils (pH 6.0–7.5).",
-        physicalEval: "LOD ≤10% w/w; Total ash ≤12.0%; Essential oil ≥0.5%.",
+        physicalEval: "LOD ≤10%; Total ash ≤12.0%; Essential oil ≥0.5%.",
         chemicalProfile: "Eugenol, ursolic acid, rosmarinic acid.",
         parts: [
-          { name: "Leaf / Aerial Stem (Primary Active Part)", use: "Volatile phenylpropanoid and triterpenoid extraction.", compounds: ["Eugenol", "Ursolic acid"], auth: "Diacytic stomata (SI 18–26), GC/HPLC marker.", standards: "API Vol. 4, WHO" }
+          { name: "Leaf / Aerial (Primary Active Part)", use: "Volatile phenylpropanoid extraction.", compounds: ["Eugenol", "Ursolic acid"], auth: "Diacytic stomata (SI 18–26), GC/HPLC.", standards: "API Vol. 4, WHO" }
         ]
       }
     ];
 
     const FAMILY_TEMPLATES = {
-      "Asphodelaceae": {
-        soil: "Arid/semi-arid sandy or gravelly soils (pH 6.0–8.5).",
-        phys: "Mucilage/gel moisture high; anthraquinone HPTLC check.",
-        parts: [
-          { name: "Leaf Gel (Primary Active Part)", use: "Polysaccharide & soothing gel fraction.", compounds: ["Aloin", "Aloe-emodin"], auth: "pH, viscosity, HPTLC profile.", standards: "IASC / WHO Reference" }
-        ]
-      },
-      "Lamiaceae": {
-        soil: "Well-drained loamy soils (pH 6.0–7.5).",
-        phys: "Volatile oil & rosmarinic acid profiling.",
-        parts: [
-          { name: "Leaf / Aerial (Primary Active Part)", use: "Essential oil & phenolic acid extracts.", compounds: ["Rosmarinic acid", "Ursolic acid"], auth: "Glandular trichomes, GC/HPLC.", standards: "WHO / EMA Family Ref" }
-        ]
-      },
-      "Zingiberaceae": {
-        soil: "Humus-rich friable loam (pH 5.5–7.0).",
-        phys: "Starch microscopy & oleoresin assay.",
-        parts: [
-          { name: "Rhizome (Primary Active Part)", use: "Diaryldiarylheptanoids & volatile oils.", compounds: ["Curcumin", "Gingerol"], auth: "LOD, total ash, HPLC.", standards: "WHO / IP / USP Ref" }
-        ]
-      },
-      "Fabaceae": {
-        soil: "Moderately fertile well-drained soils (pH 6.0–7.8).",
-        phys: "Isoflavone, saponin & seed-oil screening.",
-        parts: [
-          { name: "Seed / Pod", use: "Isoflavone & lipid fraction.", compounds: ["Genistein"], auth: "HPLC & safety verification.", standards: "Pharmacopoeial Ref" },
-          { name: "Leaf / Bark", use: "Polyphenol & tannin fraction.", compounds: ["Quercetin"], auth: "LOD & ash profiling.", standards: "Botanical Ref" }
-        ]
-      },
-      "Asteraceae": {
-        soil: "Sunny loamy to sandy soils (pH 6.0–7.5).",
-        phys: "Sesquiterpene lactone & flavonoid profiling.",
-        parts: [
-          { name: "Flower / Aerial (Primary Active Part)", use: "Flavonoid & anti-inflammatory extracts.", compounds: ["Luteolin", "Quercetin"], auth: "Pollen/trichome microscopy.", standards: "EMA / ESCOP Ref" }
-        ]
-      }
+      "Menispermaceae": { phys: "Climbing stem anatomy, alkaloid/diterpenoid HPTLC.", soil: "Tropical deciduous loam/laterite (pH 6.0–7.8).", parts: [{ name: "Stem (Primary Active Part)", use: "Alkaloid & diterpenoid fraction.", compounds: ["Berberine", "Palmatine"], auth: "Xylem ray microscopy & HPTLC.", standards: "API / WHO Ref" }] },
+      "Asphodelaceae": { phys: "Gel pH, mucilage viscosity, anthraquinone check.", soil: "Arid sandy/gravelly soils (pH 6.0–8.5).", parts: [{ name: "Leaf Gel (Primary Active Part)", use: "Polysaccharide & soothing gel.", compounds: ["Aloin", "Aloe-emodin"], auth: "pH & HPTLC fingerprint.", standards: "IASC / WHO Ref" }] },
+      "Lamiaceae": { phys: "Volatile oil & rosmarinic acid profiling.", soil: "Well-drained loamy soils (pH 6.0–7.5).", parts: [{ name: "Leaf / Aerial (Primary Active Part)", use: "Essential oil & phenolic acids.", compounds: ["Rosmarinic acid", "Ursolic acid"], auth: "Glandular trichomes, GC/HPLC.", standards: "WHO / EMA Ref" }] },
+      "Fabaceae": { phys: "Isoflavone, saponin & seed-oil screening.", soil: "Fertile well-drained soils (pH 6.0–7.8).", parts: [{ name: "Seed / Pod", use: "Isoflavone & lipid fraction.", compounds: ["Genistein"], auth: "HPLC & safety checks.", standards: "Pharmacopoeial Ref" }] },
+      "Asteraceae": { phys: "Sesquiterpene lactone & flavonoid profiling.", soil: "Sunny loamy/sandy soils (pH 6.0–7.5).", parts: [{ name: "Flower / Aerial (Primary Active Part)", use: "Flavonoid extracts.", compounds: ["Luteolin", "Quercetin"], auth: "Pollen/trichome microscopy.", standards: "EMA / ESCOP Ref" }] }
     };
 
     const COMPOUND_PROFILES = {
-      "aloin": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Cathartic / Screening", "Antioxidant"], bodyEffect: "Anthraquinone C-glycoside studied in GI transit and oxidative-stress assays.", moa: "Modulates colonic water/electrolyte transport and radical scavenging.", safety: "Hydroxyanthracene regulatory limits apply; monitor irritation.", reg: "EMA / WHO / USP reference." },
-      "aloe-emodin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antimicrobial", "Anti-inflammatory"], bodyEffect: "Anthraquinone aglycone supporting surface antimicrobial and inflammatory screening.", moa: "Interacts with kinase/NF-κB pathways in preclinical models.", safety: "Photosensitivity/UV check required.", reg: "Research / monograph reference." },
-      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Neutralizes free radicals and lowers COX/LOX & NF-κB signaling.", moa: "Stabilizes mast cells and scavenges ROS.", safety: "Compatible with lipid and hydroalcoholic systems.", reg: "Compendial flavonol reference." },
-      "kaempferol": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Supports cellular redox defense.", moa: "Modulates NF-κB signaling.", safety: "Verify solubility.", reg: "Botanical flavonoid reference." },
-      "chlorogenic acid": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Metabolic support"], bodyEffect: "Polyphenolic ester supporting oxidative defense.", moa: "Scavenges radicals.", safety: "Heat-labile under prolonged boiling.", reg: "Reference monograph." },
-      "nimbin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antimicrobial"], bodyEffect: "Reduces macrophage cytokine release.", moa: "Modulates macrophage activation.", safety: "Avoid prolonged high-heat steam.", reg: "API limonoid reference." },
-      "azadirachtin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Bioactive screening"], bodyEffect: "Botanical tetranortriterpenoid.", moa: "Disrupts ecdysone signaling.", safety: "Thermolabile and UV-sensitive.", reg: "Technical/agro-botanical rules." },
-      "gingerol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antiemetic", "Anti-inflammatory"], bodyEffect: "Blocks gut 5-HT3 nausea signaling and activates TRPV1.", moa: "Antagonizes 5-HT3 and inhibits COX-2.", safety: "Dehydrates to shogaol above 80–100 °C.", reg: "WHO / USP / EMA monographs." },
-      "shogaol": { heat: false, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Stronger NF-κB suppression than gingerol.", moa: "Inhibits COX-2/NF-κB.", safety: "Pungent on mucosa.", reg: "HPLC ratio spec." },
-      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective"], bodyEffect: "Scavenges vascular ROS.", moa: "Downregulates NF-κB.", safety: "Degrades above pH 6.", reg: "Botanical monograph reference." },
-      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant"], bodyEffect: "Suppresses NF-κB, COX-2, and TNF-α.", moa: "Inhibits IKK/NF-κB and 5-LOX.", safety: "Requires lipid/bioavailability carrier.", reg: "NIH NCCIH / IP / USP." },
-      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic"], bodyEffect: "Desensitizes local pain nerves.", moa: "Modulates TRP channels.", safety: "Can irritate mucosa if undiluted.", reg: "WHO / EMA monographs." },
-      "rosmarinic acid": { heat: true, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Polyphenolic ester supporting tissue defense.", moa: "Inhibits complement & LOX.", safety: "Protect from oxidation.", reg: "EMA / botanical reference." },
-      "luteolin": { heat: false, water: false, oil: true, polarity: "mid", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Flavone modulating cytokine release.", moa: "Inhibits STAT3/NF-κB.", safety: "Verify dose ceiling.", reg: "Reference monograph." }
+      "berberine": { heat: false, water: true, oil: false, polarity: "polar", activities: ["Antimicrobial", "Metabolic support"], bodyEffect: "Isoquinoline alkaloid modulating AMPK, gut microbiota, and microbial membranes.", moa: "Activates AMPK and inhibits microbial adhesins.", safety: "Verify bioavailability & CYP interactions.", reg: "Monograph reference." },
+      "palmatine": { heat: false, water: true, oil: false, polarity: "polar", activities: ["Antimicrobial", "Anti-inflammatory"], bodyEffect: "Protoberberine alkaloid supporting GI & antimicrobial screening.", moa: "Modulates inflammatory signaling.", safety: "Check alkaloid limits.", reg: "Reference monograph." },
+      "aloin": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Cathartic / Screening", "Antioxidant"], bodyEffect: "Anthraquinone C-glycoside studied in GI transit assays.", moa: "Modulates colonic transport.", safety: "Hydroxyanthracene limits apply.", reg: "EMA / WHO / USP." },
+      "aloe-emodin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antimicrobial", "Anti-inflammatory"], bodyEffect: "Anthraquinone aglycone.", moa: "Modulates kinase/NF-κB pathways.", safety: "UV/photosensitivity check.", reg: "Research reference." },
+      "quercetin": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Neutralizes free radicals and lowers COX/LOX & NF-κB.", moa: "Stabilizes mast cells & scavenges ROS.", safety: "Compatible with lipid/hydroalcoholic systems.", reg: "Compendial reference." },
+      "kaempferol": { heat: false, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Supports cellular redox defense.", moa: "Modulates NF-κB.", safety: "Verify solubility.", reg: "Flavonoid reference." },
+      "chlorogenic acid": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Metabolic support"], bodyEffect: "Polyphenolic ester supporting oxidative defense.", moa: "Scavenges radicals.", safety: "Heat-labile.", reg: "Reference monograph." },
+      "nimbin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antimicrobial"], bodyEffect: "Reduces macrophage cytokine release.", moa: "Modulates macrophage activation.", safety: "Avoid high-heat steam.", reg: "API reference." },
+      "azadirachtin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Bioactive screening"], bodyEffect: "Botanical tetranortriterpenoid.", moa: "Disrupts ecdysone signaling.", safety: "Thermolabile/UV-sensitive.", reg: "Technical rules." },
+      "gingerol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Antiemetic", "Anti-inflammatory"], bodyEffect: "Blocks gut 5-HT3 signaling and activates TRPV1.", moa: "Antagonizes 5-HT3 & COX-2.", safety: "Dehydrates to shogaol >80–100 °C.", reg: "WHO / USP / EMA." },
+      "shogaol": { heat: false, water: false, oil: true, polarity: "nonpolar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Stronger NF-κB suppression.", moa: "Inhibits COX-2/NF-κB.", safety: "Pungent on mucosa.", reg: "HPLC ratio spec." },
+      "cyanidin-3-glucoside": { heat: true, water: true, oil: false, polarity: "polar", activities: ["Antioxidant", "Vasoprotective"], bodyEffect: "Scavenges vascular ROS.", moa: "Downregulates NF-κB.", safety: "Degrades >pH 6.", reg: "Botanical reference." },
+      "curcumin": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Anti-inflammatory", "Antioxidant"], bodyEffect: "Suppresses NF-κB, COX-2, and TNF-α.", moa: "Inhibits IKK/NF-κB & 5-LOX.", safety: "Requires lipid carrier.", reg: "NIH NCCIH / IP / USP." },
+      "eugenol": { heat: true, water: false, oil: true, polarity: "mid", activities: ["Analgesic", "Antiseptic"], bodyEffect: "Desensitizes local pain nerves.", moa: "Modulates TRP channels.", safety: "Dilute for mucosa.", reg: "WHO / EMA." },
+      "rosmarinic acid": { heat: true, water: false, oil: true, polarity: "polar", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Polyphenolic ester.", moa: "Inhibits complement & LOX.", safety: "Protect from oxidation.", reg: "EMA reference." },
+      "luteolin": { heat: false, water: false, oil: true, polarity: "mid", activities: ["Antioxidant", "Anti-inflammatory"], bodyEffect: "Flavone modulating cytokines.", moa: "Inhibits STAT3/NF-κB.", safety: "Verify dose ceiling.", reg: "Reference monograph." }
     };
 
     const FORMULATION_OPTIONS = [
       { id: "cream_emulsion", cls: "Topical", qcGroup: "topical_semisolid", name: "Topical Cream / Emulsion (O/W)", polarity: ["polar", "mid", "nonpolar"], rationale: "Smooth, spreadable O/W cream for active delivery.", cqa: "Viscosity 15,000–45,000 cP, pH 5.2–6.5.", ingredients: [{ name: "Standardized Extract / Oil Active", role: "Active", pct: 10, type: "liquid", density: 0.92 }, { name: "Cetyl/Stearyl Alcohol", role: "Co-emulsifier", pct: 6, type: "solid" }, { name: "GMS SE", role: "Emulsifier", pct: 4, type: "solid" }, { name: "Coconut / MCT Oil", role: "Oil phase", pct: 14, type: "liquid", density: 0.92 }, { name: "Glycerin", role: "Humectant", pct: 5, type: "liquid", density: 1.26 }, { name: "Preservative", role: "Preservative", pct: 0.8, type: "solid" }, { name: "Purified Water", role: "Vehicle", pct: 60.2, type: "liquid", density: 1.0 }], steps: ["Heat oil phase & extract to 70–75 °C.", "Heat water phase to 70–75 °C.", "Homogenize 10–15 min, cool, check pH, fill."] },
-      { id: "hydrogel_topical", cls: "Topical", qcGroup: "topical_semisolid", name: "Hydrogel / Carbomer Gel", polarity: ["polar", "mid"], rationale: "Cooling gel ideal for polar/gel actives (e.g., Aloe).", cqa: "pH 5.5–7.0, clarity.", ingredients: [{ name: "Extract", role: "Active", pct: 8, type: "liquid", density: 1.0 }, { name: "Carbopol 940", role: "Gelling agent", pct: 1.2, type: "solid" }, { name: "Glycerin", role: "Humectant", pct: 10, type: "liquid", density: 1.26 }, { name: "TEA / Buffer", role: "Neutralizer", pct: 0.8, type: "liquid", density: 1.01 }, { name: "Water", role: "Vehicle", pct: 80, type: "liquid", density: 1.0 }], steps: ["Hydrate Carbopol 940 in Water.", "Blend Glycerin and Extract.", "Adjust pH (5.5–7.0) and pack."] },
+      { id: "hydrogel_topical", cls: "Topical", qcGroup: "topical_semisolid", name: "Hydrogel / Carbomer Gel", polarity: ["polar", "mid"], rationale: "Cooling gel for polar/gel actives.", cqa: "pH 5.5–7.0, clarity.", ingredients: [{ name: "Extract", role: "Active", pct: 8, type: "liquid", density: 1.0 }, { name: "Carbopol 940", role: "Gelling agent", pct: 1.2, type: "solid" }, { name: "Glycerin", role: "Humectant", pct: 10, type: "liquid", density: 1.26 }, { name: "TEA / Buffer", role: "Neutralizer", pct: 0.8, type: "liquid", density: 1.01 }, { name: "Water", role: "Vehicle", pct: 80, type: "liquid", density: 1.0 }], steps: ["Hydrate Carbopol 940 in Water.", "Blend Glycerin and Extract.", "Adjust pH (5.5–7.0) and pack."] },
       { id: "hard_capsule", cls: "Oral Solid", qcGroup: "oral_solid", name: "Hard Gelatin / HPMC Capsule", polarity: ["polar", "mid"], rationale: "Masks bitter taste without compression heat.", cqa: "Weight variation, dissolution.", ingredients: [{ name: "Dry Extract", role: "Active", pct: 60, type: "solid" }, { name: "MCC / Starch", role: "Diluent", pct: 38, type: "solid" }, { name: "Talc", role: "Glidant", pct: 2, type: "solid" }], steps: ["Blend powders.", "Fill capsules.", "De-dust and check-weigh."] },
       { id: "nano_lipid", cls: "Lipid / Advanced", qcGroup: "lipid_prep", name: "SMEDDS / Lipid Carrier", polarity: ["mid", "nonpolar"], rationale: "Boosts bioavailability of lipophilic actives.", cqa: "Droplet <200 nm.", ingredients: [{ name: "Extract / Oil Active", role: "Active", pct: 25, type: "liquid", density: 0.92 }, { name: "MCT Oil", role: "Carrier", pct: 30, type: "liquid", density: 0.94 }, { name: "Polysorbate 80", role: "Surfactant", pct: 33, type: "liquid", density: 1.07 }, { name: "Co-solvent", role: "Co-solvent", pct: 11.5, type: "liquid", density: 0.9 }, { name: "Tocopherol", role: "Antioxidant", pct: 0.5, type: "liquid", density: 0.95 }], steps: ["Mix lipids + extract.", "Add surfactant & co-solvent.", "Verify self-emulsification."] }
     ];
@@ -543,6 +535,7 @@
     let currentPlant = null, currentPart = null, currentCompound = "", currentPubChem = null;
     let activeCategory = "All", selectedMethodId = "maceration", selectedSubId = "anhydrous_soak";
     let qcValues = QC_TESTS.map((q) => q.defaultVal);
+    let searchSeq = 0;
 
     function formatIngredientQuantity(ing, massUnits) {
       const density = ing.density || 1.0;
@@ -577,21 +570,18 @@
       return { cid: p.CID, title: p.Title || name, formula: p.MolecularFormula || "N/A", mw: p.MolecularWeight ?? "N/A", xlogp: p.XLogP ?? null, tpsa: p.TPSA ?? "N/A", hbd: p.HBondDonorCount ?? "N/A", hba: p.HBondAcceptorCount ?? "N/A", exactMass: p.ExactMass ?? "N/A", inchikey: p.InChIKey || "N/A", img: `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${p.CID}/PNG?image_size=260x260` };
     }
 
-    async function discoverPubChemCompounds(sciName, commonName) {
-      const queries = [sciName, commonName].filter(Boolean);
-      const found = [];
-      for (const q of queries) {
-        const d = await fetchJson(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(q)}/synonyms/JSON`);
-        const syns = d?.InformationList?.Information?.[0]?.Synonym || [];
-        for (const s of syns) {
-          if (/^[A-Za-z][A-Za-z0-9\- ]{2,28}$/.test(s) && !/cid|cas|unii|chembl|einecs/i.test(s) && !found.includes(s)) {
-            found.push(s);
-            if (found.length >= 3) break;
-          }
-        }
-        if (found.length >= 3) break;
+    async function discoverPlantSpecificCompounds(sciName, wikiExtract, epmcDocs) {
+      const text = `${wikiExtract || ""} ${(epmcDocs || []).map((d) => `${d.title || ""} ${d.abstractText || ""}`).join(" ")}`;
+      const knownKeys = Object.keys(COMPOUND_PROFILES);
+      const matched = knownKeys.filter((k) => new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text));
+      if (matched.length) return matched.slice(0, 3).map((s) => s.charAt(0).toUpperCase() + s.slice(1));
+      const cidsData = await fetchJson(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(sciName)}/cids/JSON`);
+      const cid = cidsData?.IdentifierList?.CID?.[0];
+      if (cid) {
+        const prop = await fetchPubChemCompound(String(cid));
+        if (prop?.title) return [prop.title];
       }
-      return found;
+      return [];
     }
 
     function getBatchMass() { const val = Number(document.getElementById("batchMassGrams")?.value || 500); return Number.isFinite(val) && val > 0 ? val : 500; }
@@ -746,7 +736,7 @@
       document.getElementById("page2Sub").textContent = part.use;
       const chemDiv = document.getElementById("chemOutput");
       chemDiv.innerHTML = `<div class="muted">Querying PubChem chemical constants...</div>`;
-      const compounds = part.compounds.length ? part.compounds : [currentPlant.scientific];
+      const compounds = part.compounds?.length ? part.compounds : [currentPlant.scientific];
       const results = await Promise.all(compounds.map(async (c) => ({ name: c, data: await fetchPubChemCompound(c) })));
       chemDiv.innerHTML = results.map(({ name, data }, i) => {
         const title = data?.title || name;
@@ -760,50 +750,95 @@
     async function runSearch(query) {
       const q = query.trim();
       if (!q) return;
+      const seq = ++searchSeq;
+      currentPlant = null;
+      currentPart = null;
+      currentPubChem = null;
+
       const out = document.getElementById("plantOutput");
-      out.innerHTML = `<div class="muted">Querying GBIF Plantae, Occurrences, iNaturalist, Wikipedia, Europe PMC &amp; PubChem for <strong>${q}</strong>...</div>`;
+      out.innerHTML = `<div class="muted">Querying GBIF Plantae, Occurrences, iNaturalist, Wikipedia &amp; Europe PMC for <strong>${q}</strong>...</div>`;
       const local = findLocalPlant(q);
       const lookup = local?.scientific || q;
       const [gbif, inat, wiki, epmc] = await Promise.all([
         fetchJson(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(lookup)}&kingdom=Plantae`),
         fetchJson(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(lookup)}&iconic_taxa=Plantae&per_page=1`),
         fetchJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(lookup)}`),
-        fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup)}&format=json&pageSize=1`)
+        fetchJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(lookup + " AND (phytochemistry OR medicinal OR extract)")}&format=json&pageSize=3&resultType=core`)
       ]);
+      if (seq !== searchSeq) return;
+
       const sciName = local?.scientific || gbif?.canonicalName || inat?.results?.[0]?.name || q;
       const commonName = local?.common || inat?.results?.[0]?.preferred_common_name || wiki?.title || q;
       const occ = gbif?.usageKey ? await fetchJson(`https://api.gbif.org/v1/occurrence/search?taxonKey=${gbif.usageKey}&limit=0`) : null;
+      if (seq !== searchSeq) return;
+
       const occCount = occ?.count ?? null;
       const itaxon = inat?.results?.[0];
       const pubCount = epmc?.hitCount ?? null;
+      const epmcDocs = epmc?.resultList?.result || [];
+
       document.getElementById("sourceBadges").innerHTML = `<span class="badge ${gbif?.family ? "live" : ""}">GBIF: ${gbif?.family ? "live" : "check"}</span><span class="badge ${typeof occCount === "number" ? "live" : ""}">Occurrences: ${typeof occCount === "number" ? occCount.toLocaleString() : "live"}</span><span class="badge ${itaxon?.name ? "live" : ""}">iNaturalist: ${itaxon?.name ? "live" : "check"}</span><span class="badge ${wiki?.extract ? "live" : ""}">Wikipedia: ${wiki?.extract ? "live" : "summary N/A"}</span><span class="badge ${typeof pubCount === "number" ? "live" : ""}">Europe PMC: ${typeof pubCount === "number" ? `${pubCount.toLocaleString()} refs` : "link"}</span>`;
+
       const family = gbif?.family || itaxon?.ancestors?.find((a) => a.rank === "family")?.name || local?.taxonomy?.family || "Plantae Family";
       const famTpl = FAMILY_TEMPLATES[family];
-      const tax = { kingdom: gbif?.kingdom || "Plantae", phylum: gbif?.phylum || local?.taxonomy?.phylum || "Tracheophyta", class: gbif?.class || local?.taxonomy?.class || "Magnoliopsida", order: gbif?.order || local?.taxonomy?.order || "Verify via GBIF/POWO", family, genus: gbif?.genus || sciName.split(" ")[0] || "—", species: gbif?.species?.replace(/^[^\s]+\s+/, "") || sciName.split(" ").slice(1).join(" ") || "—" };
+      const tax = {
+        kingdom: gbif?.kingdom || "Plantae",
+        phylum: gbif?.phylum || local?.taxonomy?.phylum || "Tracheophyta",
+        class: gbif?.class || local?.taxonomy?.class || "Magnoliopsida",
+        order: gbif?.order || local?.taxonomy?.order || "Verify via GBIF/POWO",
+        family,
+        genus: gbif?.genus || sciName.split(" ")[0] || "—",
+        species: gbif?.species?.replace(/^[^\s]+\s+/, "") || sciName.split(" ").slice(1).join(" ") || "—"
+      };
 
       let parts = local?.parts || famTpl?.parts;
       if (!parts) {
-        const discovered = await discoverPubChemCompounds(sciName, commonName);
+        const discovered = await discoverPlantSpecificCompounds(sciName, wiki?.extract, epmcDocs);
+        if (seq !== searchSeq) return;
         parts = [
-          { name: "Leaf / Aerial (Primary Active Part)", use: `Primary photosynthetic & secondary metabolite profile for ${sciName}.`, compounds: discovered.length ? discovered : ["Quercetin"], auth: "Stomatal index, LOD, total ash & HPTLC fingerprinting.", standards: "WHO / GBIF / PubChem" },
-          { name: "Root / Rhizome", use: `Subterranean storage & marker screening for ${sciName}.`, compounds: discovered.length ? [discovered[0]] : ["Beta-Sitosterol"], auth: "Transverse microscopy, acid-insoluble ash & assay.", standards: "API / IP / EMA" }
+          { name: "Leaf / Aerial (Primary Active Part)", use: `Primary photosynthetic & secondary metabolite profile for ${sciName}.`, compounds: discovered.length ? discovered : ["PubChem lookup required"], auth: "Stomatal index, vein-islet, LOD ≤10%, total ash & HPTLC.", standards: "WHO / GBIF / PubChem" },
+          { name: "Root / Rhizome / Stem", use: `Structural & storage metabolite screening for ${sciName}.`, compounds: discovered.length ? [discovered[0]] : ["PubChem lookup required"], auth: "Transverse microscopy, acid-insoluble ash & assay.", standards: "API / IP / EMA" }
         ];
       }
 
-      const geoText = local?.geography || (typeof occCount === "number" ? `Global distribution verified via GBIF (${occCount.toLocaleString()} georeferenced records) for <em>${sciName}</em>.` : `Global occurrence record via GBIF & Kew POWO for <em>${sciName}</em>.`);
-      const soilText = local?.geology || famTpl?.soil || `Habitat & edaphic profile for <em>${sciName}</em> (${family}): well-drained soil with regional moisture & light matching GBIF occurrence zones.`;
-      const physText = local?.physicalEval || famTpl?.phys || "Standard pharmacognosy panel: LOD ≤10%, total ash, acid-insoluble ash, extractive values.";
-      const chemText = local?.chemicalProfile || `Linked constituents: ${(parts[0]?.compounds || []).join(", ") || "PubChem compound lookup active"}.`;
+      const geoText = local?.geography || (typeof occCount === "number" ? `Global distribution across ${occCount.toLocaleString()} GBIF occurrence records for <em>${sciName}</em>.` : `Global distribution check via GBIF & Kew POWO for <em>${sciName}</em>.`);
+      const physText = local?.physiology || `Photosynthetic & ecological profile for <em>${sciName}</em> (${family}): ${occCount ? `${occCount.toLocaleString()} recorded habitats` : "regional climate-adapted"}.`;
+      const soilText = local?.geology || famTpl?.soil || `Soil & climatic range for <em>${sciName}</em> (${family}): verify pH, drainage, and rainfall via Kew POWO.`;
+      const physicalEval = local?.physicalEval || famTpl?.phys || "Standard pharmacognosy panel: LOD, total ash, acid-insoluble ash, extractive values.";
+      const chemText = local?.chemicalProfile || `Extracted constituents: ${(parts[0]?.compounds || []).join(", ") || "PubChem compound lookup active"}.`;
+      const allPartActives = [...new Set(parts.flatMap((p) => p.compounds || []))];
 
       currentPlant = { scientific: sciName, common: commonName, parts };
       currentPart = parts[0];
       document.getElementById("handoffPlant").textContent = `${currentPlant.common} (${currentPlant.scientific})`;
       const photo = wiki?.thumbnail?.source || itaxon?.default_photo?.medium_url || "";
-      out.innerHTML = `<div class="hero">${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}<div style="flex:1;min-width:240px;"><h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3><div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div><div style="font-size:13px;line-height:1.55;">${wiki?.extract || `Global Plantae record for ${sciName} loaded via GBIF/iNaturalist/Europe PMC.`}</div></div></div><div class="info-grid"><div class="info-box"><h4>Taxonomical Classification</h4><table class="tax-table"><tr><td>Kingdom</td><td>${tax.kingdom}</td></tr><tr><td>Phylum</td><td>${tax.phylum}</td></tr><tr><td>Class</td><td>${tax.class}</td></tr><tr><td>Order</td><td>${tax.order}</td></tr><tr><td>Family</td><td><strong>${tax.family}</strong></td></tr><tr><td>Genus</td><td><em>${tax.genus}</em></td></tr><tr><td>Species</td><td><em>${tax.species}</em></td></tr></table></div><div class="info-box"><h4>Geographical Distribution</h4>${geoText}</div><div class="info-box"><h4>Geological / Soil &amp; Climate</h4>${soilText}</div><div class="info-box"><h4>Physical &amp; Chemical Profile</h4><div><strong>Physical:</strong> ${physText}</div><div style="margin-top:6px;"><strong>Chemical:</strong> ${chemText}</div></div></div><div class="info-box" style="margin-top:12px;"><h4>Authentication Factors, Quantitative Indices &amp; Standards</h4><div class="table-wrap"><table class="data-table"><thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${p.name}</strong></td><td>${p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("")}</td><td>${p.auth}</td><td>${p.standards}</td></tr>`).join("")}</tbody></table></div></div><div class="parts-grid" style="margin-top:14px;">${parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div><div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("")}</div></button>`).join("")}</div>`;
+
+      out.innerHTML = `
+        <div class="hero">
+          ${photo ? `<img class="plant-img" src="${photo}" alt="${commonName}" />` : `<div class="plant-img"></div>`}
+          <div style="flex:1;min-width:240px;">
+            <h3 style="margin:0 0 4px;">${commonName} <span class="muted">(<em>${sciName}</em>)</span></h3>
+            <div style="margin-bottom:6px;">${(local?.vernacular || []).map((v) => `<span class="badge">${v}</span>`).join("")}</div>
+            <div style="font-size:13px;line-height:1.55;">${wiki?.extract || `Global Plantae record for ${sciName} loaded via GBIF/iNaturalist/Europe PMC.`}</div>
+            <div style="margin-top:8px;"><strong>Active Constituents (All Parts):</strong> ${allPartActives.map((c) => `<span class="badge live">${c}</span>`).join("")}</div>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-box"><h4>Taxonomical Classification</h4><table class="tax-table"><tr><td>Kingdom</td><td>${tax.kingdom}</td></tr><tr><td>Phylum</td><td>${tax.phylum}</td></tr><tr><td>Class</td><td>${tax.class}</td></tr><tr><td>Order</td><td>${tax.order}</td></tr><tr><td>Family</td><td><strong>${tax.family}</strong></td></tr><tr><td>Genus</td><td><em>${tax.genus}</em></td></tr><tr><td>Species</td><td><em>${tax.species}</em></td></tr></table></div>
+          <div class="info-box"><h4>Geographical Distribution</h4>${geoText}</div>
+          <div class="info-box"><h4>Physiological &amp; Geological Profile</h4><div><strong>Physiology:</strong> ${physText}</div><div style="margin-top:6px;"><strong>Soil &amp; Climate:</strong> ${soilText}</div></div>
+          <div class="info-box"><h4>Physical &amp; Chemical Characteristics</h4><div><strong>Physical:</strong> ${physicalEval}</div><div style="margin-top:6px;"><strong>Chemical:</strong> ${chemText}</div></div>
+        </div>
+        <div class="info-box" style="margin-top:12px;">
+          <h4>Herbal Drug Identification, Authentication &amp; Part-Wise Active Ingredients</h4>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Plant Part</th><th>Active Ingredients</th><th>Authentication Indices &amp; Constants</th><th>Standards</th></tr></thead><tbody>${parts.map((p) => `<tr><td><strong>${p.name}</strong></td><td>${p.compounds.map((c) => `<span class="badge ref">${c}</span>`).join("")}</td><td>${p.auth}</td><td>${p.standards}</td></tr>`).join("")}</tbody></table></div>
+        </div>
+        <div class="parts-grid" style="margin-top:14px;">${parts.map((p, i) => `<button type="button" class="part-card" data-pidx="${i}"><div class="part-title">${p.name}</div><div class="part-sub">${p.use}</div><div style="margin-top:8px;"><strong>Actives:</strong> ${p.compounds.map((c) => `<span class="badge live">${c}</span>`).join("")}</div></button>`).join("")}</div>
+      `;
       out.querySelectorAll(".part-card").forEach((b) => b.addEventListener("click", () => { const picked = currentPlant.parts[Number(b.dataset.pidx)]; document.getElementById("handoffPart").textContent = picked.name; openPartPage(picked); }));
     }
 
-    const chips = ["Aloe vera", "Moringa", "Ashwagandha", "Tulsi", "Neem", "Ginger", "Hibiscus", "Turmeric"];
+    const chips = ["Giloy", "Aloe vera", "Moringa", "Ashwagandha", "Tulsi", "Neem", "Ginger", "Hibiscus", "Turmeric"];
     const chipWrap = document.getElementById("quickChips");
     chipWrap.innerHTML = chips.map((c) => `<button type="button" class="chip">${c}</button>`).join("");
     chipWrap.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { document.getElementById("plantInput").value = b.textContent; runSearch(b.textContent); }));
